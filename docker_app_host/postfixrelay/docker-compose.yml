@@ -1,7 +1,7 @@
 services:
   postfixrelay:
     container_name: postfixrelay
-    image: loganmarchione/docker-postfixrelay:1.6.2@sha256:fae1324e7b9463a8d0387af7f6eb8ccaf478d126721866013b56f27e1faa1927
+    image: loganmarchione/docker-postfixrelay:1.6.2@sha256:e2a9f630e8a3a6be69ae0e841868319a8a3acf6316207a1490f1a87d5f37e437
     restart: unless-stopped
     environment:
       - TZ=America/New_York
