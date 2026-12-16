@@ -62,7 +62,7 @@ services:
       - ALL
   graylog:
     container_name: graylog
-    image: graylog/graylog:7.2.2@sha256:ab6bff1cb38d3aeee5273d71af76a453fcd2884035d417c0b2012551818f21dc
+    image: graylog/graylog:7.2.3@sha256:6aa8a8f968b1599118c8d0a11cff39ed0863b93b228ff27811466a46d56ad77a
     restart: unless-stopped
     environment:
       - TZ=UTC
