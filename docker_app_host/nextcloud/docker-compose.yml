@@ -1,7 +1,7 @@
 services:
   postgres:
     container_name: nextcloud-postgres
-    image: dhi.io/postgres:18.7-debian@sha256:bf7f433a3013b261219279dc3e76feca60c33bc60b4fd56c61f1e6cf520dc84a
+    image: dhi.io/postgres:18.7-debian@sha256:afffeef930ae028ad83bbd0626530fdb697d12616bcb8cf09f108094c003beb3
     restart: unless-stopped
     stop_grace_period: 60s
     environment:

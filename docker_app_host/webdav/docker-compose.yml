@@ -1,7 +1,7 @@
 services:
   webdav:
     container_name: webdav
-    image: loganmarchione/docker-webdav-nginx:1.1.0@sha256:02b09bdb1805b5fada56073e1e64f649357c0446f75f78f1920fb0a88d0acaf8
+    image: loganmarchione/docker-webdav-nginx:1.1.0@sha256:afa127f083a7cc276302838f2c1bfddbf39dda11018bd8ed1466f0de4344e115
     restart: unless-stopped
     env_file:
       - /custom/files/webdav.env
