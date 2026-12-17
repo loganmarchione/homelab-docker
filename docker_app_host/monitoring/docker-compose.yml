@@ -166,6 +166,7 @@ services:
     networks:
       - proxy
       - monitoring
+      - grafana_opensearch
     depends_on:
       influxdb:
         condition: service_healthy
@@ -187,6 +188,8 @@ services:
 
 networks:
   monitoring:
+  grafana_opensearch:
+    external: true
   proxy:
     external: true
 
