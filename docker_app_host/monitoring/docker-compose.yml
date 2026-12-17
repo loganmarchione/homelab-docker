@@ -157,7 +157,7 @@ services:
       - SETUID
   grafana:
     container_name: monitoring-grafana
-    image: dhi.io/grafana:13.0.15-debian@sha256:46e3898294f75606c4ca34de778b8994a8fc7697d272cbb5aec58dcae154e24e
+    image: dhi.io/grafana:13.4.0-debian@sha256:6f69f66430ee6ca5122e1f68f3a87be101044832ba1b652f7db4e4fb31246acc
     restart: unless-stopped
     environment:
       - TZ=UTC
