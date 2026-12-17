@@ -52,8 +52,8 @@ services:
       - 'redis_data:/data'
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
-      interval: 2s
-      timeout: 3s
+      interval: 10s
+      timeout: 5s
       retries: 3
       start_period: 30s
     security_opt:
