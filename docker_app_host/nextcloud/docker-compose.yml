@@ -75,13 +75,11 @@ services:
       - SETUID
   nextcloud-redis:
     container_name: nextcloud-redis
-    image: redis:8.12.0@sha256:56a1737794e36c3ebe8a4544a8ab421af3ab1a6488fb2238aec228c404933fed
+    image: dhi.io/redis:8.12.2-alpine@sha256:43a5608a9db04b307f09206a39acbec0fb9d236ad954b16af7fe2871395bca26
     restart: unless-stopped
     stop_grace_period: 60s
     networks:
       - nextcloud
-    volumes:
-      - 'redis_data:/data'
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 10s
@@ -131,6 +129,4 @@ volumes:
   postgres_data:
     driver: local
   nextcloud_data:
-    driver: local
-  redis_data:
     driver: local
