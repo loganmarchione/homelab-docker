@@ -80,6 +80,7 @@ services:
     stop_grace_period: 60s
     networks:
       - nextcloud
+    command: ["redis-server", "/etc/redis/redis.conf", "--save", "", "--appendonly", "no", "--protected-mode", "no"]
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 10s
