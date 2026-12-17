@@ -11,8 +11,10 @@ services:
       - proxy
       - tubearchivist
     depends_on:
-      - tubearchivist-elasticsearch
-      - tubearchivist-redis
+      tubearchivist-elasticsearch:
+        condition: service_healthy
+      tubearchivist-redis:
+        condition: service_healthy
     volumes:
       - 'tubearchivist_cache:/cache'
       # The directory below is huge, so storing it on the NAS
@@ -41,31 +43,24 @@ services:
       - SETUID
   tubearchivist-redis:
     container_name: tubearchivist-redis
-    image: redis:8.12.0@sha256:56a1737794e36c3ebe8a4544a8ab421af3ab1a6488fb2238aec228c404933fed
+    image: dhi.io/redis:8.12.2-alpine@sha256:43a5608a9db04b307f09206a39acbec0fb9d236ad954b16af7fe2871395bca26
     restart: unless-stopped
     stop_grace_period: 60s
     networks:
       - tubearchivist
-    depends_on:
-      - tubearchivist-elasticsearch
     volumes:
       - 'redis_data:/data'
+    command: ["redis-server", "/etc/redis/redis.conf", "--appendonly", "no", "--protected-mode", "no"]
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
-      interval: 2s
-      timeout: 3s
+      interval: 10s
+      timeout: 5s
       retries: 3
       start_period: 30s
     security_opt:
       - no-new-privileges=true
     cap_drop:
       - ALL
-    cap_add:
-      - CHOWN
-      - DAC_OVERRIDE
-      - SETGID
-      - SETUID
-      - SETPCAP
   tubearchivist-elasticsearch:
     container_name: tubearchivist-elasticsearch
     image: elasticsearch:9.5.8@sha256:5ec9e17ba2aefd2e7b7f3c68767523ec5d04d5b9d373c2cfa962e51a7ec717e4

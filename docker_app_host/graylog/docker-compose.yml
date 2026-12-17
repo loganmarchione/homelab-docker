@@ -45,9 +45,7 @@ services:
         hard: -1
     networks:
       - graylog_opensearch
-      - proxy
-    ports:
-      - '0.0.0.0:9200:9200/tcp'
+      - grafana_opensearch  # created via ansible, needed because opensearch is used as a datasource in grafana
     volumes:
       - 'opensearch_data:/usr/share/opensearch/data'
     healthcheck:
@@ -74,7 +72,7 @@ services:
       - graylog
       - proxy
     ports:
-      - '0.0.0.0:8515:8515/udp'
+      - '0.0.0.0:8515:8515/udp'  # pfSense
     depends_on:
       - mongo
       - opensearch
@@ -121,6 +119,8 @@ networks:
   graylog_mongo:
   graylog_opensearch:
   graylog:
+  grafana_opensearch:
+    external: true
   proxy:
     external: true
 

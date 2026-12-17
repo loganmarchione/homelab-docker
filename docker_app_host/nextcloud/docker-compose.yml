@@ -41,6 +41,8 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+      nextcloud-redis:
+        condition: service_healthy
     volumes:
       - 'nextcloud_data:/var/www/html'
     labels:
@@ -73,31 +75,22 @@ services:
       - SETUID
   nextcloud-redis:
     container_name: nextcloud-redis
-    image: redis:8.12.0@sha256:56a1737794e36c3ebe8a4544a8ab421af3ab1a6488fb2238aec228c404933fed
+    image: dhi.io/redis:8.12.2-alpine@sha256:43a5608a9db04b307f09206a39acbec0fb9d236ad954b16af7fe2871395bca26
     restart: unless-stopped
     stop_grace_period: 60s
     networks:
       - nextcloud
-    depends_on:
-      - nextcloud
-    volumes:
-      - 'redis_data:/data'
+    command: ["redis-server", "/etc/redis/redis.conf", "--save", "", "--appendonly", "no", "--protected-mode", "no"]
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
-      interval: 2s
-      timeout: 3s
+      interval: 10s
+      timeout: 5s
       retries: 3
       start_period: 30s
     security_opt:
       - no-new-privileges=true
     cap_drop:
       - ALL
-    cap_add:
-      - CHOWN
-      - DAC_OVERRIDE
-      - SETGID
-      - SETUID
-      - SETPCAP
   nextcloud-cron:
     container_name: nextcloud-cron
     image: nextcloud:35.0.3-apache@sha256:8b59ac6b521409e84ae084429f1cc9e4b381aa39d836ac38f7a03e9fb913fd9f
@@ -131,6 +124,4 @@ volumes:
   postgres_data:
     driver: local
   nextcloud_data:
-    driver: local
-  redis_data:
     driver: local
