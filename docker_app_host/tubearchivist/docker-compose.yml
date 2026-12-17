@@ -43,13 +43,14 @@ services:
       - SETUID
   tubearchivist-redis:
     container_name: tubearchivist-redis
-    image: redis:8.12.0@sha256:56a1737794e36c3ebe8a4544a8ab421af3ab1a6488fb2238aec228c404933fed
+    image: dhi.io/redis:8.12.2-alpine@sha256:43a5608a9db04b307f09206a39acbec0fb9d236ad954b16af7fe2871395bca26
     restart: unless-stopped
     stop_grace_period: 60s
     networks:
       - tubearchivist
     volumes:
       - 'redis_data:/data'
+    command: ["redis-server", "/etc/redis/redis.conf", "--appendonly", "no", "--protected-mode", "no"]
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 10s
@@ -60,12 +61,6 @@ services:
       - no-new-privileges=true
     cap_drop:
       - ALL
-    cap_add:
-      - CHOWN
-      - DAC_OVERRIDE
-      - SETGID
-      - SETUID
-      - SETPCAP
   tubearchivist-elasticsearch:
     container_name: tubearchivist-elasticsearch
     image: elasticsearch:9.5.7@sha256:6a49bc82dbe14b1619032578b0769e0ae56f0ddec5e4fe9e3eea1bf468e22500
