@@ -1,7 +1,7 @@
 services:
   drawio:
     container_name: drawio
-    image: jgraph/drawio:32.7.10@sha256:42dfbf47d6076a83a4db0f9bebffd4d76862be2c9a9351ad9e7d9bed290b31d6
+    image: jgraph/drawio:32.8.8@sha256:2501a8a47aa0e4900dffb47803baccc2695d10d62d6ebc1180a6f8c18c0d3eb8
     restart: unless-stopped
     environment:
       - TZ=America/New_York
