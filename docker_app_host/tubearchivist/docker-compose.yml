@@ -11,8 +11,10 @@ services:
       - proxy
       - tubearchivist
     depends_on:
-      - tubearchivist-elasticsearch
-      - tubearchivist-redis
+      tubearchivist-elasticsearch:
+        condition: service_healthy
+      tubearchivist-redis:
+        condition: service_healthy
     volumes:
       - 'tubearchivist_cache:/cache'
       # The directory below is huge, so storing it on the NAS
@@ -46,8 +48,6 @@ services:
     stop_grace_period: 60s
     networks:
       - tubearchivist
-    depends_on:
-      - tubearchivist-elasticsearch
     volumes:
       - 'redis_data:/data'
     healthcheck:

@@ -41,6 +41,8 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+      nextcloud-redis:
+        condition: service_healthy
     volumes:
       - 'nextcloud_data:/var/www/html'
     labels:
@@ -77,8 +79,6 @@ services:
     restart: unless-stopped
     stop_grace_period: 60s
     networks:
-      - nextcloud
-    depends_on:
       - nextcloud
     volumes:
       - 'redis_data:/data'
