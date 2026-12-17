@@ -28,7 +28,7 @@ services:
       - ALL
   prometheus-server:
     container_name: monitoring-prometheus-server
-    image: prom/prometheus:v3.16.0@sha256:e04987641b57704f408e31f6373ba4138ecf27cb4a165d24aabb6c38fddd0f06
+    image: dhi.io/prometheus:3.17.0-debian@sha256:187fe25def08739cb51d06fe48de208d757d2d70f8b12a49abe72be2a1a05e38
     restart: unless-stopped
     stop_grace_period: 60s
     environment:
@@ -38,7 +38,7 @@ services:
       - proxy
     volumes:
       - 'prometheus_config:/etc/prometheus'
-      - 'prometheus_data:/prometheus'
+      - 'prometheus_data:/var/prometheus'
     healthcheck:
       test: ["CMD", "promtool", "check", "ready"]
       interval: 10s
