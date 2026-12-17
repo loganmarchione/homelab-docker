@@ -29,7 +29,7 @@ services:
       - SETUID
   nextcloud:
     container_name: nextcloud
-    image: nextcloud:35.0.3-apache@sha256:8b59ac6b521409e84ae084429f1cc9e4b381aa39d836ac38f7a03e9fb913fd9f
+    image: nextcloud:35.0.4-apache@sha256:af19c135547141b58b55a9e31b5212d8d6c25124f3cc7914b2c2c6447cd2ea72
     restart: unless-stopped
     environment:
       - TZ=America/New_York
@@ -93,7 +93,7 @@ services:
       - ALL
   nextcloud-cron:
     container_name: nextcloud-cron
-    image: nextcloud:35.0.3-apache@sha256:8b59ac6b521409e84ae084429f1cc9e4b381aa39d836ac38f7a03e9fb913fd9f
+    image: nextcloud:35.0.4-apache@sha256:af19c135547141b58b55a9e31b5212d8d6c25124f3cc7914b2c2c6447cd2ea72
     restart: unless-stopped
     environment:
       - TZ=America/New_York
