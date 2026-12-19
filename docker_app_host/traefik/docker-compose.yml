@@ -8,7 +8,7 @@ services:
     env_file:
       - /custom/files/traefik.env
     group_add:
-       - '997'  # This needs to be the group id of running `stat -c '%g' /var/run/docker.sock` on the docker host
+      - '997'  # This needs to be the group id of running `stat -c '%g' /var/run/docker.sock` on the docker host
     networks:
       proxy:
         aliases:  # These are needed to be able to ping between hosts in separate containers
