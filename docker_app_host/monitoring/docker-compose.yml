@@ -1,7 +1,7 @@
 services:
   influxdb:
     container_name: monitoring-influxdb
-    image: influxdb:1.13.2@sha256:1af977b298d63558897aeab3533e4f4e4d31dc9755da0b9b625fb3a4e56da332
+    image: influxdb:1.13.2@sha256:7b414818d71c9dc71eef4338a86d1778535d55647489c35e3994fa4aa164c6a1
     restart: unless-stopped
     stop_grace_period: 60s
     environment:
@@ -28,7 +28,7 @@ services:
       - ALL
   prometheus-server:
     container_name: monitoring-prometheus-server
-    image: dhi.io/prometheus:3.17.0-debian@sha256:187fe25def08739cb51d06fe48de208d757d2d70f8b12a49abe72be2a1a05e38
+    image: dhi.io/prometheus:3.17.0-debian@sha256:5b4beb4b7d371c60b08712cc6ec2a548620212421ff49e89fc1ba9cbef1af6be
     restart: unless-stopped
     stop_grace_period: 60s
     environment:
@@ -157,7 +157,7 @@ services:
       - SETUID
   grafana:
     container_name: monitoring-grafana
-    image: dhi.io/grafana:13.4.0-debian@sha256:69cd416bf32697582502e57a3c568c84cf809cc3f0d4322e8c8e8cc44a6227d9
+    image: dhi.io/grafana:13.4.0-debian@sha256:bcf9012d259851e2ea062612fb64c65a0dc5db7ef1f24373eb924cf6a4dbb2ed
     restart: unless-stopped
     environment:
       - TZ=UTC
