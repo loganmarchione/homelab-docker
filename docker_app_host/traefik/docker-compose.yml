@@ -37,6 +37,7 @@ services:
           - whoami.${SECRET_INTERNAL_DOMAIN_NAME}
           - wiki.${SECRET_INTERNAL_DOMAIN_NAME}
     ports:
+      - '80:80/tcp'
       - '443:443/tcp'
     volumes:
       - 'traefik_data:/etc/traefik'
