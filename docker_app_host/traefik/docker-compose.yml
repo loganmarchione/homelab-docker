@@ -55,7 +55,6 @@ services:
       - traefik.http.routers.traefik.entrypoints=websecure
       - traefik.http.routers.traefik.tls.certresolver=cloudflare
       - traefik.http.routers.traefik.service=api@internal
-      - traefik.port=443
       - traefik.http.routers.traefik.middlewares=auth
       - "traefik.http.middlewares.auth.basicauth.usersfile=/custom/files/traefik_users"
       - traefik.http.routers.metrics.rule=Host(`traefik.${SECRET_INTERNAL_DOMAIN_NAME}`) && PathPrefix(`/metrics`)
