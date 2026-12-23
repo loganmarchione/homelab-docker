@@ -1,7 +1,7 @@
 services:
   postgres:
     container_name: planka-postgres
-    image: dhi.io/postgres:18.7-debian@sha256:6131109e8c0d8f205745bcc3d533088959d282778312e7d44f4c58add22d7f6e
+    image: dhi.io/postgres:18.7-debian@sha256:f3667335d7215c57c3d096661d24211bae656b7ba3b2b3fe00f8c18bd6caa761
     restart: unless-stopped
     stop_grace_period: 60s
     environment:
