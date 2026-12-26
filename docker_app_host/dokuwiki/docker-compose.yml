@@ -1,7 +1,7 @@
 services:
   dokuwiki:
     container_name: dokuwiki
-    image: php:8.5-apache-bookworm@sha256:064db5d626d35853eb910647cc0dfd9baa94ea19420afab8664d7951711ab877
+    image: php:8.6-apache-bookworm@sha256:705a34b1d8e634ebc58377be8747993553dfad5cdb9fbbd709cb4ec0aab3cb80
     restart: unless-stopped
     environment:
       - TZ=America/New_York
