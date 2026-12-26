@@ -28,7 +28,7 @@ services:
       - ALL
   prometheus-server:
     container_name: monitoring-prometheus-server
-    image: dhi.io/prometheus:3.17.0-debian@sha256:a4f225a22fab251b49459f7e910a273c9253b5678bee64067cfe8b0e80fa13ea
+    image: dhi.io/prometheus:3.17.0-debian@sha256:9f90ac2fedd9277dd7d84dc902f661a9025fa928acc2f919c8bc87403b6cf7aa
     restart: unless-stopped
     stop_grace_period: 60s
     environment:
@@ -157,7 +157,7 @@ services:
       - SETUID
   grafana:
     container_name: monitoring-grafana
-    image: dhi.io/grafana:13.4.1-debian@sha256:b75b26095b72acaa63448bae86da99180dde534fd7e2f3402b27169b34c582d4
+    image: dhi.io/grafana:13.4.1-debian@sha256:3d9029fde6f674c769db6d2f31ac3430fa112ef92cf2101c0555eb57f0954867
     restart: unless-stopped
     environment:
       - TZ=UTC
