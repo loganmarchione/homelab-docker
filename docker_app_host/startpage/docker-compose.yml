@@ -1,7 +1,7 @@
 services:
   startpage:
     container_name: startpage
-    image: loganmarchione/docker-php-startpage:0.10.0@sha256:d1b161076244571c93c5201defffc204c28515361d4a677f4b65ec0be2cd84d8
+    image: loganmarchione/docker-php-startpage:0.10.0@sha256:a5edc868963f06126784710797c443a84fa95e0c2811c7cc82d8cd3f147c3ecd
     restart: unless-stopped
     networks:
       - proxy
