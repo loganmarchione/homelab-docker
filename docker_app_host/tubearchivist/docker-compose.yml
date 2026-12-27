@@ -63,7 +63,7 @@ services:
       - ALL
   tubearchivist-elasticsearch:
     container_name: tubearchivist-elasticsearch
-    image: elasticsearch:9.5.8@sha256:99d92f415d850f5b96e395b444c765d8ac06d3c9b8e64c36fa7b15aae52fbd5a
+    image: elasticsearch:9.5.9@sha256:d8e439b92b69304cc8f9f1d969799f366574854b2d120b043bd0252c8a65cddd
     restart: unless-stopped
     stop_grace_period: 60s
     environment:
