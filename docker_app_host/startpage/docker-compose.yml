@@ -1,31 +1,35 @@
 services:
   startpage:
     container_name: startpage
-    image: loganmarchione/docker-php-startpage:0.10.0@sha256:a5edc868963f06126784710797c443a84fa95e0c2811c7cc82d8cd3f147c3ecd
+    image: dhi.io/nginx:1.31.11-alpine@sha256:884a6c1c10b79852c3f400855a1271bb33e43061e4007b3bf93f0ede58ebf107
     restart: unless-stopped
     networks:
       - proxy
     volumes:
-      - 'user_includes:/var/www/html/user_includes'
+      - 'nginx_conf:/etc/nginx/conf.d:ro'
+      - 'nginx_html:/usr/share/nginx/html:ro'
+    tmpfs:
+      - /run/nginx:uid=65532,gid=65532,mode=0755
+      - /var/lib/nginx/tmp:uid=65532,gid=65532,mode=0700
     labels:
       - traefik.enable=true
       - traefik.http.routers.startpage.rule=Host(`startpage.${SECRET_INTERNAL_DOMAIN_NAME}`)
       - traefik.http.routers.startpage.tls=true
       - traefik.http.routers.startpage.tls.certresolver=cloudflare
       - traefik.http.routers.startpage.entrypoints=websecure
-      - traefik.http.services.startpage.loadbalancer.server.port=80
+      - traefik.http.services.startpage.loadbalancer.server.port=8080
+    read_only: true
     security_opt:
       - no-new-privileges=true
     cap_drop:
       - ALL
-    cap_add:
-      - SETGID
-      - SETUID
 
 networks:
   proxy:
     external: true
 
 volumes:
-  user_includes:
+  nginx_conf:
+    driver: local
+  nginx_html:
     driver: local
