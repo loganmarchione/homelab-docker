@@ -20,11 +20,13 @@ rules:
           - ports
           - depends_on
           - volumes
+          - tmpfs
           - devices
           - entrypoint
           - command
           - healthcheck
           - labels
+          - read_only
           - security_opt
           - cap_drop
           - cap_add
