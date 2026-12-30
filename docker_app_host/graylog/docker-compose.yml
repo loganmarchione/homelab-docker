@@ -53,7 +53,7 @@ services:
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 120s
     security_opt:
       - no-new-privileges=true
     cap_drop:
@@ -74,8 +74,10 @@ services:
     ports:
       - '0.0.0.0:8515:8515/udp'  # pfSense
     depends_on:
-      - mongo
-      - opensearch
+      mongo:
+        condition: service_healthy
+      opensearch:
+        condition: service_healthy
     volumes:
       - 'graylog:/usr/share/graylog/data'
       - 'geoipupdate_data:/usr/share/GeoIP:ro'
@@ -105,8 +107,6 @@ services:
     env_file:
       - /custom/files/graylog_geoipupdate.env
     networks:
-      - graylog
-    depends_on:
       - graylog
     volumes:
       - 'geoipupdate_data:/usr/share/GeoIP'
