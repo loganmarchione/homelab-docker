@@ -58,7 +58,7 @@ services:
       - ALL
   postgres:
     container_name: grafana-postgres
-    image: dhi.io/postgres:18.7-debian@sha256:93c542ec2d51387dcf1419d6b2e258dd8ad94e9523fb1c43eaf3c52730838ba1
+    image: dhi.io/postgres:18.7-debian@sha256:ee41e6f08537c8460bfa745de7d9f80686a67c9245187479b131bf26d75a8a09
     restart: unless-stopped
     stop_grace_period: 60s
     environment:
@@ -157,7 +157,7 @@ services:
       - SETUID
   grafana:
     container_name: monitoring-grafana
-    image: dhi.io/grafana:13.4.1-debian@sha256:80a0010f3e558ad40e3ebdce5dcdc51f5d287b5885243fb1567a53ad52a19dbb
+    image: dhi.io/grafana:13.4.1-debian@sha256:711ee43ef5aa91c15efd31bd72c7b12ecce45d7dde90969fed24118523e45177
     restart: unless-stopped
     environment:
       - TZ=UTC
