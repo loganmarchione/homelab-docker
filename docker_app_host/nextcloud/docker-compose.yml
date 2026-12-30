@@ -102,8 +102,12 @@ services:
     networks:
       - nextcloud
     depends_on:
-      - nextcloud
-      - nextcloud-redis
+      nextcloud:
+        condition: service_started
+      postgres:
+        condition: service_healthy
+      nextcloud-redis:
+        condition: service_healthy
     volumes:
       - 'nextcloud_data:/var/www/html'
     entrypoint: /cron.sh

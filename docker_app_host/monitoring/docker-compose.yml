@@ -95,7 +95,8 @@ services:
     networks:
       - monitoring
     depends_on:
-      - influxdb
+      influxdb:
+        condition: service_healthy
     volumes:
       - '/var/run/docker.sock:/var/run/docker.sock:ro'
       - '/proc:/host/proc:ro'
@@ -118,7 +119,8 @@ services:
     networks:
       - monitoring
     depends_on:
-      - influxdb
+      influxdb:
+        condition: service_healthy
     volumes:
       - 'telegraf_whois:/etc/telegraf:ro'
     security_opt:
@@ -141,7 +143,8 @@ services:
     networks:
       - monitoring
     depends_on:
-      - influxdb
+      influxdb:
+        condition: service_healthy
     volumes:
       - 'telegraf_x509:/etc/telegraf:ro'
     security_opt:
