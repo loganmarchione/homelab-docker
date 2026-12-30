@@ -67,7 +67,7 @@ services:
     environment:
       - TZ=America/New_York
       - CONFIG_FILE=/gitea_runner_config/config.yaml
-      - GITEA_INSTANCE_URL=https://gitea.${SECRET_INTERNAL_DOMAIN_NAME}
+      - GITEA_INSTANCE_URL=https://git.${SECRET_INTERNAL_DOMAIN_NAME}
       - GITEA_RUNNER_NAME=runner1
     env_file:
       - /custom/files/gitea_runner.env
