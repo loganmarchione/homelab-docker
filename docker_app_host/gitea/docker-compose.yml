@@ -29,13 +29,17 @@ services:
       - SETUID
   gitea:
     container_name: gitea
-    image: gitea/gitea:29.0.0@sha256:33bc0c980fc8e4b4760f14b4c0beeed6c0539127f8c14d7b1a474091b54b2605
+    image: gitea/gitea:29.0.0-rootless@sha256:a9ed3accc5aa651e795321b36a1f615785e32aee89fb33293412b765b14e6e64
     restart: unless-stopped
     stop_grace_period: 60s
     environment:
       - TZ=America/New_York
-      - USER_UID=5000
-      - USER_GID=5000
+      - USER=git
+      - HOME=/data/git
+      - GITEA_WORK_DIR=/data/gitea
+      - GITEA_CUSTOM=/data/gitea
+      - GITEA_APP_INI=/data/gitea/conf/app.ini
+    user: '5000:5000'
     networks:
       - proxy
       - gitea
@@ -44,6 +48,9 @@ services:
         condition: service_healthy
     volumes:
       - 'gitea_new_data:/data'
+    tmpfs:
+      - /var/lib/gitea
+      - /etc/gitea
     labels:
       - traefik.enable=true
       - traefik.http.routers.git.rule=Host(`git.${SECRET_INTERNAL_DOMAIN_NAME}`)
@@ -55,11 +62,6 @@ services:
       - no-new-privileges=true
     cap_drop:
       - ALL
-    cap_add:
-      - CHOWN
-      - DAC_OVERRIDE
-      - SETGID
-      - SETUID
   gitea-runner:
     container_name: gitea-runner
     image: gitea/runner:6.2.1@sha256:cb9bf40fc1909f1443920a6970ebfa084a1285f2df0cbef884018a373ef0bbf0
