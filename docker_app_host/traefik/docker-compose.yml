@@ -1,7 +1,7 @@
 services:
   traefik:
     container_name: traefik
-    image: dhi.io/traefik:3.8.3-alpine@sha256:609b41b36374f827e1052bf916aad3ddc6c0144cccb97bcae74519d450d6880a
+    image: dhi.io/traefik:3.8.3-alpine@sha256:2034672141d8757a0233feef805ef40d3313ec78f624a5301c89ca76da7166ed
     restart: unless-stopped
     environment:
       - TZ=America/New_York
