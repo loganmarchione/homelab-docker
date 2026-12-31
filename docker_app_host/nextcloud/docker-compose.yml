@@ -1,7 +1,7 @@
 services:
   postgres:
     container_name: nextcloud-postgres
-    image: dhi.io/postgres:18.7-debian@sha256:ee41e6f08537c8460bfa745de7d9f80686a67c9245187479b131bf26d75a8a09
+    image: dhi.io/postgres:18.7-debian@sha256:f8d64367763185f2a740f29c501509086ce360ec3c05ae21cedcbb166b0f0a44
     restart: unless-stopped
     stop_grace_period: 60s
     environment:
@@ -75,7 +75,7 @@ services:
       - SETUID
   nextcloud-redis:
     container_name: nextcloud-redis
-    image: dhi.io/redis:8.12.2-alpine@sha256:43a5608a9db04b307f09206a39acbec0fb9d236ad954b16af7fe2871395bca26
+    image: dhi.io/redis:8.12.2-alpine@sha256:ad994e49df708c684436edda51dcc218bac17c5ad32dc8e403440afbc28054de
     restart: unless-stopped
     stop_grace_period: 60s
     networks:
